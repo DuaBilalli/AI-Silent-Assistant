@@ -3,6 +3,7 @@ import mediapipe as mp # lib e google qe ndjek doren
 from mediapipe.tasks import python 
 from mediapipe.tasks.python import vision # pjeset e api
 from pathlib import Path
+import numpy as np
 
 # https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task
 
@@ -33,4 +34,14 @@ def get_landmarks(frame):
 
     hand = result.hand_landmarks[0]
     return [(p.x,p.y) for p in hand]
-    
+
+def normalize(points):
+    pts = np.array(points)
+    pts = pts - pts[0] #kudo qe eshte kyci dores bohet 0,0
+
+    max_value = np.max(np.abs(pts)) # gjen vleren max dmth largesine me te madhe
+    if max_value > 0:
+        pts = pts/max_value # t gjitha vlerat bohen -1,1 psh ska lidhje a e ki ma afer a ma larg kameres
+
+    return pts.flatten() # e kthen tabelen [[x,y],[a,b]..] ne nje list te vetme [x,y,a,b,..]
+

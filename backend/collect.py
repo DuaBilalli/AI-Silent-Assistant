@@ -1,5 +1,6 @@
 import cv2
 from hand_features import get_landmarks
+from hand_features import normalize
 
 cap = cv2.VideoCapture(0)
 # VideoCapture() lidhet me kameren, parametri 0 - kamera e pare
@@ -26,7 +27,9 @@ while True:
             cv2.circle(frame, (cx, cy), 5, (0, 255,0), -1)
             # cv2.circle(foto, qendra, rrezja, ngjyra, trashesia)
             # 0,255,0 - green, -1 i mbushur 
-            
+        features = normalize(points) #origjinalet per vizatim, features per modelin
+        print(features[:6]) # printon veq 6 nr e pare qe terminali mos mu mbush
+
     cv2.imshow("Collect", frame)
     # Collect - titulli i dritares
 
