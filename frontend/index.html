@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignLens — Njohja e Shkronjave</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">✋</span>
+      <h1>SignLens</h1>
+    </div>
+    <div class="status" id="status">
+      <span class="dot"></span>
+      <span id="statusText">Duke u lidhur…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="camera-card">
+      <div class="video-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="placeholder" id="placeholder">
+          <p>Kamera është e fikur</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="startBtn" class="primary">▶ Ndiz kamerën</button>
+        <button id="stopBtn" disabled>■ Ndal</button>
+      </div>
+    </section>
+
+    <section class="side">
+      <div class="card prediction">
+        <p class="label">Shkronja</p>
+        <div class="letter" id="letter">-</div>
+        <div class="confidence">
+          <div class="bar"><div class="fill" id="confFill"></div></div>
+          <span id="confText">0%</span>
+        </div>
+        <p class="hint" id="handHint">Asnjë dorë e detektuar</p>
+      </div>
+
+      <div class="card text-card">
+        <div class="text-head">
+          <p class="label">Teksti</p>
+          <label class="toggle">
+            <input type="checkbox" id="autoAdd" checked />
+            Shto automatikisht
+          </label>
+        </div>
+        <div class="output" id="output"></div>
+        <div class="text-actions">
+          <button id="spaceBtn">Hapësirë</button>
+          <button id="backBtn">⌫ Fshi</button>
+          <button id="clearBtn">Pastro</button>
+        </div>
+        <p class="hint">Mbaje shenjën ~1 sekondë që shkronja të shtohet.</p>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="capture" hidden></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
