@@ -1,4 +1,5 @@
 import cv2
+from hand_features import get_landmarks
 
 cap = cv2.VideoCapture(0)
 # VideoCapture() lidhet me kameren, parametri 0 - kamera e pare
@@ -16,6 +17,16 @@ while True:
     frame = cv2.flip(frame, 1)
     # mos me pas problem psh dora e djathte ose e majte
 
+    points = get_landmarks(frame)
+
+    if points is not None:
+        h, w = frame.shape[:2] #te frame.shape e merr lartesine, gjeresine
+        for x, y in points:
+            cx, cy = int(x*w), int(y*h)
+            cv2.circle(frame, (cx, cy), 5, (0, 255,0), -1)
+            # cv2.circle(foto, qendra, rrezja, ngjyra, trashesia)
+            # 0,255,0 - green, -1 i mbushur 
+            
     cv2.imshow("Collect", frame)
     # Collect - titulli i dritares
 

@@ -32,5 +32,5 @@ def get_landmarks(frame):
         return None
 
     hand = result.hand_landmarks[0]
-    return [(p.x),(p.y) for p in hand]
+    return [(p.x,p.y) for p in hand]
     
