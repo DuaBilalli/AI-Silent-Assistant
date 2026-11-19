@@ -46,5 +46,4 @@ while True:
         break
 
 cap.release()
-cv2.DestroyAllWindows()
-
+cv2.destroyAllWindows()
